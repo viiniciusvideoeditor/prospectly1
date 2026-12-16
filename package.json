@@ -1,0 +1,42 @@
+{
+  "name": "prospectly",
+  "version": "1.0.2",
+  "description": "Prospectly - organize your outreach",
+  "main": "main.js",
+  "author": "Prospectly",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.prospectly.app",
+    "productName": "Prospectly",
+    "files": [
+      "main.js",
+      "app/**/*",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Prospectly-${version}-Setup.exe"
+    },
+    "portable": {
+      "artifactName": "Prospectly-${version}-portable.exe"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  }
+}
